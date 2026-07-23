@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ximena Reyes Rivera — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14213D;
+    --ink-soft: #3C4A6B;
+    --paper: #EEF2F6;
+    --surface: #FFFFFF;
+    --line: #C7D0DA;
+    --accent: #2CA6A4;
+    --accent-warm: #F2A541;
+    --positive: #3DDC97;
+    --radius: 10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; }
+
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  .brand {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  .brand .dot { color: var(--accent); }
+
+  nav.links { display: flex; gap: 24px; }
+
+  nav.links a {
+    text-decoration: none;
+    color: rgba(238,242,246,0.75);
+    transition: color 0.15s ease;
+  }
+
+  nav.links a:hover, nav.links a:focus-visible { color: var(--paper); }
+
+  .nav-toggle { display: none; }
+
+  /* ---------- HERO ---------- */
+  section.hero {
+    padding: 96px 0 64px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--positive);
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  h1.headline {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(32px, 5.2vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 720px;
+  }
+
+  h1.headline .accent { color: var(--accent); }
+
+  p.subhead {
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  .role-tags {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- GROWTH CHART (signature element) ---------- */
+  .chart-panel {
+    margin-top: 64px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 24px 20px;
+  }
+
+  .chart-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .chart-svg { width: 100%; height: auto; display: block; }
+
+  .chart-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: draw 1.8s ease forwards 0.3s;
+  }
+
+  .chart-dot {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    opacity: 0;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  .chart-dot.positive { stroke: var(--positive); fill: var(--positive); }
+
+  .milestone-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    fill: var(--ink-soft);
+  }
+
+  .milestone-year {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    fill: var(--ink);
+    font-weight: 500;
+  }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chart-line { animation: none; stroke-dashoffset: 0; }
+    .chart-dot { animation: none; opacity: 1; }
+    .eyebrow::before { animation: none; }
+    .btn:hover { transform: none; }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 72px 0; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .section-head .index {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  .section-head h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 26px;
+  }
+
+  section.about p {
+    max-width: 640px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+
+  section.about p + p { margin-top: 14px; }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .project-card h3 {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .project-card p.desc {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    flex-grow: 1;
+  }
+
+  .project-stats {
+    display: flex;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .project-stats span b { color: var(--ink); font-weight: 600; }
+
+  .project-card a.repo-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .project-card a.repo-link:hover { text-decoration: underline; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-group h3 {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer.contact-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 0 32px;
+  }
+
+  footer h2 {
+    font-family: var(--display);
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  footer p.lead {
+    color: rgba(238,242,246,0.7);
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  .contact-links a { text-decoration: none; color: var(--paper); }
+  .contact-links a:hover, .contact-links a:focus-visible { color: var(--accent); }
+
+  .status-line {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: rgba(238,242,246,0.45);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 760px) {
+    nav.links { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    section.hero { padding: 64px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">ximena<span class="dot">.</span>dev</div>
+    <nav class="links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero" id="inicio">
+    <div class="eyebrow">Buscando rol de Data Analyst / Frontend Developer</div>
+    <h1 class="headline">Convierto datos en decisiones, y decisiones en <span class="accent">interfaces</span>.</h1>
+    <p class="subhead">Soy Ximena Reyes Rivera, Ingeniera en Sistemas Computacionales de Durango, México. Analizo datos para encontrar lo que importa, y construyo la interfaz para mostrarlo.</p>
+
+    <div class="role-tags">
+      <span class="tag">Python · SQL</span>
+      <span class="tag">Power BI</span>
+      <span class="tag">HTML · CSS · JS</span>
+      <span class="tag">Análisis de Datos</span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-secondary" href="#contacto">Contactar</a>
+    </div>
+
+    <div class="chart-panel">
+      <div class="chart-panel-head">
+        <span>trayectoria.log</span>
+        <span>2020 — 2026</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 640 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Línea de tiempo de trayectoria profesional: inicio de carrera en 2020, certificación PCAP y ciberseguridad en 2024, analista de datos en Flotimatics y egreso en 2025, búsqueda activa y portafolio en 2026.">
+        <polyline class="chart-line" points="20,130 150,120 300,80 420,55 620,25" />
+
+        <circle class="chart-dot" cx="20" cy="130" r="4" style="animation-delay:0.4s"/>
+        <text x="20" y="150" text-anchor="middle" class="milestone-year">2020</text>
+        <text x="20" y="112" text-anchor="middle" class="milestone-label">Inicio ISC</text>
+
+        <circle class="chart-dot" cx="150" cy="120" r="4" style="animation-delay:0.8s"/>
+        <text x="150" y="150" text-anchor="middle" class="milestone-year">2024</text>
+        <text x="150" y="102" text-anchor="middle" class="milestone-label">Cert. PCAP</text>
+
+        <circle class="chart-dot" cx="300" cy="80" r="4" style="animation-delay:1.1s"/>
+        <text x="300" y="150" text-anchor="middle" class="milestone-year">2025</text>
+        <text x="300" y="62" text-anchor="middle" class="milestone-label">Analista · Flotimatics</text>
+
+        <circle class="chart-dot" cx="420" cy="55" r="4" style="animation-delay:1.4s"/>
+        <text x="420" y="150" text-anchor="middle" class="milestone-year">2025</text>
+        <text x="420" y="37" text-anchor="middle" class="milestone-label">Egreso ISC</text>
+
+        <circle class="chart-dot positive" cx="620" cy="25" r="5" style="animation-delay:1.7s"/>
+        <text x="605" y="150" text-anchor="middle" class="milestone-year">2026</text>
+        <text x="605" y="12" text-anchor="middle" class="milestone-label">Portafolio + búsqueda activa</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="about" id="sobre-mi">
+    <div class="section-head"><span class="index">01</span><h2>Sobre mí</h2></div>
+    <p>Egresé de Ingeniería en Sistemas Computacionales del Instituto Tecnológico de Durango. Durante mi paso por Flotimatics trabajé integrando datos de flotillas vehiculares, construyendo reportes en Power BI y dando soporte técnico — ahí descubrí que lo que más disfruto es tomar datos dispersos y convertirlos en algo que alguien más pueda usar para decidir.</p>
+    <p>Hoy estoy construyendo ese puente desde dos lados: analizando datos con Python y SQL, y aprendiendo a presentarlos bien con HTML, CSS y JavaScript. Este mismo sitio es parte de ese proceso.</p>
+  </section>
+
+  <section class="projects" id="proyectos">
+    <div class="section-head"><span class="index">02</span><h2>Proyectos</h2></div>
+    <div class="projects-grid">
+
+      <article class="project-card">
+        <h3>Análisis de Ventas — Tienda Retail México 2024</h3>
+        <p class="desc">Análisis exploratorio de transacciones de ventas para identificar al mejor vendedor, la región líder y la categoría más rentable, con un dashboard de 4 visualizaciones.</p>
+        <div class="project-stats">
+          <span><b>50</b> transacciones</span>
+          <span><b>4</b> visualizaciones</span>
+          <span>Python · Pandas · SQL</span>
+        </div>
+        <a class="repo-link" href="https://github.com/ximenareysr/proyecto-ventas-analyst" target="_blank" rel="noopener">→ Ver repositorio</a>
+      </article>
+
+      <article class="project-card">
+        <h3>Este portafolio</h3>
+        <p class="desc">Sitio construido con HTML, CSS y JavaScript puro (sin frameworks), con diseño propio inspirado en los dashboards con los que trabajo del lado de datos: paneles, líneas de tiempo y estructura tipo reporte.</p>
+        <div class="project-stats">
+          <span>HTML · CSS · JS</span>
+          <span>Diseño propio</span>
+        </div>
+        <a class="repo-link" href="#" target="_blank" rel="noopener">→ Ver repositorio (próximamente)</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="skills" id="habilidades">
+    <div class="section-head"><span class="index">03</span><h2>Habilidades</h2></div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <h3>Análisis de datos</h3>
+        <div class="pill-row">
+          <span class="pill">Python</span>
+          <span class="pill">Pandas</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Power BI</span>
+          <span class="pill">Excel</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Desarrollo</h3>
+        <div class="pill-row">
+          <span class="pill">JavaScript</span>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">Java</span>
+          <span class="pill">PHP</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Herramientas</h3>
+        <div class="pill-row">
+          <span class="pill">Git</span>
+          <span class="pill">GitHub</span>
+          <span class="pill">VS Code</span>
+          <span class="pill">MySQL</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact-bar" id="contacto">
+  <div class="container">
+    <h2>Hablemos</h2>
+    <p class="lead">Estoy buscando activamente mi primer rol como Data Analyst o Frontend Developer. Si tienes una oportunidad o quieres platicar, escríbeme.</p>
+    <div class="contact-links">
+      <a href="mailto:xreyes0129@gmail.com">xreyes0129@gmail.com</a>
+      <a href="https://github.com/ximenareysr" target="_blank" rel="noopener">github.com/ximenareysr</a>
+    </div>
+    <div class="status-line">
+      <span>Durango, México</span>
+      <span>Última actualización: 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
